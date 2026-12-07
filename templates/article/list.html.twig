@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Articles{% endblock %}
+
+{% block body %}
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Articles</h1>
+    <a href="{{ path('article_new') }}" class="btn btn-success">Nouvel article</a>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for article in articles %}
+      <div class="col">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ article.titre }}</h5>
+            <p class="card-text">{{ article.texte|slice(0, 150) }}{% if article.texte|length > 150 %}...{% endif %}</p>
+          </div>
+
+          <div class="card-footer">
+            <small class="text-muted d-block mb-2">
+              {% if article.date %}{{ article.date|date('d/m/Y') }}{% endif %}
+            </small>
+            <div class="d-flex gap-2">
+              <a href="{{ path('article_show', {id: article.id}) }}" class="btn btn-primary btn-sm">Détails</a>
+              <a href="{{ path('article_edit', {id: article.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
+              {{ include('article/delete.html.twig') }}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p>Aucun article publié pour le moment.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

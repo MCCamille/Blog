@@ -1,0 +1,67 @@
+
+/* Conteneur principal */
+.login-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+/* Conteneur du formulaire */
+.login-form-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+/* Formulaire */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.login-form h1 {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Champs de saisie */
+.login-form input:not([type="hidden"]) {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Bouton de connexion */
+.login-button {
+    margin-top: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+
+    background-color: #6c757d;
+    color: white;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.login-button:hover {
+    background-color: #495057;
+}
+
+/* Message d'erreur */
+.login-error {
+    padding: 10px;
+    background-color: #f8d7da;
+    color: #842029;
+    border-radius: 5px;
+}
+
+/* Message utilisateur connecté */
+.login-connected {
+    margin-bottom: 15px;
+}

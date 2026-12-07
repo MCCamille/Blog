@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.titre }}{% endblock %}
+
+{% block body %}
+<div class="container my-4">
+<a href="{{ path('article_list') }}" class="btn btn-secondary mt-3">← Retour à la liste</a>
+
+  <div class="card">
+  <div class="d-flex gap-2 mt-3">
+  <a href="{{ path('article_edit', {id: article.id}) }}" class="btn btn-warning">Modifier</a>
+
+  <form method="post" action="{{ path('article_delete', {id: article.id}) }}"
+        onsubmit="return confirm('Supprimer cet article ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ article.id) }}">
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+  </form>
+</div>
+    <div class="card-body">
+      <h1 class="card-title">{{ article.titre }}</h1>
+      <p class="text-muted">
+        {% if article.date %}Publié le {{ article.date|date('d/m/Y') }}{% endif %}
+      </p>
+      <p class="card-text">{{ article.texte|nl2br }}</p>
+    </div>
+  </div>
+
+</div>
+
+<section class="mt-5" id="commentaires">
+    <h2>Commentaires ({{ commentaires|length }})</h2>
+
+    {% for commentaire in commentaires %}
+        <article class="border rounded p-3 mb-3">
+            <header class="d-flex justify-content-between">
+                <strong>{{ commentaire.auteur }}</strong>
+                <small class="text-muted">{{ commentaire.date|date('d/m/Y à H:i') }}</small>
+            </header>
+            <p class="mb-0 mt-2">{{ commentaire.contenu|nl2br }}</p>
+        </article>
+    {% else %}
+        <p class="text-muted">Aucun commentaire pour le moment. Soyez le premier !</p>
+    {% endfor %}
+
+    <h3 class="mt-4">Laisser un commentaire</h3>
+    {{ form_start(form, {action: path('article_show', {id: article.id}) ~ '#commentaires'}) }}
+        {{ form_widget(form) }}
+    {{ form_end(form) }}
+</section>
+{% endblock %}

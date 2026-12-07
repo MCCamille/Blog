@@ -1,0 +1,1 @@
+Les partials sont trouvé sur https://getbootstrap.com/docs/5.3/components/navbar/#how-it-works
